@@ -156,7 +156,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8014
 ## 内容清洗规则
 
 1. `bleach` 白名单：`p, ul, ol, li, strong, em, a, br`；`a` 只保留站内相对链接，外链去掉 `href`。
-2. 清洗后再做联系方式正则扫描（11 位手机号、邮箱、`wx/wxid/wechat` 前缀）。
+2. 清洗后再做联系方式正则扫描：手机号覆盖 11 位、`+86` 前缀与空格/横线分隔（`(?<!\d)(?:\+?86[\s\-]?)?1[3-9]\d(?:[\s\-]?\d{4}){2}(?!\d)`），以及邮箱、`wx/wxid/wechat` 前缀。
 3. 命中时把**匹配到的联系方式片段整体**替换为「请通过转人工联系管家团队」，其余文字保留；同时写 `alert_logs`（`event_type=faq_contact_scrubbed`，只记命中类型）。
 4. 兜底：替换后若仍能匹配到联系方式，整段答案替换为提示语，确保不泄露。
 
@@ -164,7 +164,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8014
 
 | 命令 | 结果 |
 |---|---|
-| `alembic upgrade head && python scripts/load_fixtures.py && pytest -q tests/` | `18 passed`，退出码 0 |
+| `alembic upgrade head && python scripts/load_fixtures.py && pytest -q tests/` | `19 passed`，退出码 0 |
 | `pytest -q tests/test_search.py -s` | `2 passed`；`q=报名 count=3 first_has_keyword=True suggest_handoff=False` |
 | `pytest -q tests/test_view_count.py -s` | `1 passed`；`views_after_3_opens=1 views_after_window=2` |
 | `pytest -q tests/test_contact_scrub.py -s` | `1 passed`；`phone_leaked=False alert_rows=1` |

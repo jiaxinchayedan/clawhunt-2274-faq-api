@@ -85,3 +85,12 @@ def test_whitelist_and_relative_links():
     assert "evil.example" not in cleaned
     assert 'href="/faq/12"' in cleaned
     assert hits == []
+
+
+def test_formatted_phone_variants_replaced():
+    for value in ("+86 138 0000 0000", "138-0000-0000", "+8613800000000"):
+        cleaned, hits = sanitize_answer_html(f"<p>联系电话 {value}，欢迎咨询。</p>")
+        assert value not in cleaned
+        assert NOTICE in cleaned
+        assert "欢迎咨询" in cleaned
+        assert hits == ["phone"]

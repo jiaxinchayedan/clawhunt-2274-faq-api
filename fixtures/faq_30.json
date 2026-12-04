@@ -1,0 +1,212 @@
+[
+  {
+    "id": "2e309a9b-ce7c-5f9d-8059-56e1dd150dee",
+    "category_code": "benefits",
+    "question": "会员权益包含哪些服务？",
+    "answer_html": "<p>会员权益包含<strong>场地使用、活动优先参与资格、资源对接服务</strong>与专属管家支持。</p><ul><li>每月 8 小时会议室时长</li><li>每季度 1 次资源对接专场</li><li>专属管家 1 对 1 服务</li></ul>",
+    "status": "published"
+  },
+  {
+    "id": "0c2ab8c9-ad12-53b3-8d17-2c697147f4ea",
+    "category_code": "benefits",
+    "question": "会员等级如何升级？",
+    "answer_html": "<p>会员等级按年度消费与活跃度综合计算，每年 1 月 1 日重新核定。</p><p>连续 12 个月保持活跃可申请保级，具体规则见会员手册。</p>",
+    "status": "published"
+  },
+  {
+    "id": "79bb8eaf-28f1-5291-8b94-3d3965d90ea5",
+    "category_code": "benefits",
+    "question": "会员积分怎么获取和使用？",
+    "answer_html": "<p>参与活动、完成资源对接、推荐新会员均可获得积分。</p><p>积分可在会员中心兑换会议室时长与活动名额。</p>",
+    "status": "published"
+  },
+  {
+    "id": "4cdcae16-790f-501b-95ea-4f3f47d37424",
+    "category_code": "benefits",
+    "question": "会员年费可以开发票吗？",
+    "answer_html": "<p>可以。缴费后在会员中心提交开票申请，电子发票一般在 3 个工作日内开具。</p>",
+    "status": "published"
+  },
+  {
+    "id": "ae0e2388-f407-5f59-a447-656ef0c5eba8",
+    "category_code": "benefits",
+    "question": "会员权益可以转让给同事吗？",
+    "answer_html": "<p>企业会员的主卡权益可在同一企业内授权给同事使用，需由企业管理员在会员中心添加授权人。</p>",
+    "status": "published"
+  },
+  {
+    "id": "3f772849-0dfb-5347-af5e-d4fd51612c15",
+    "category_code": "benefits",
+    "question": "如何查看我的会员到期时间？",
+    "answer_html": "<p>在会员中心首页的会员卡片上可以看到到期时间；临近到期 30 天会显示续费提醒。</p>",
+    "status": "published"
+  },
+  {
+    "id": "61de545a-d966-5c4d-8085-192d9cd35853",
+    "category_code": "facilities",
+    "question": "空间开放时间是什么时候？",
+    "answer_html": "<p>工作日 08:30–21:00，周末与法定节假日 09:00–18:00。</p><p>如需在闭馆时段使用场地，请提前 2 个工作日申请。</p>",
+    "status": "published"
+  },
+  {
+    "id": "0a39987e-45be-5931-8b46-2df9858e5fe3",
+    "category_code": "facilities",
+    "question": "如何预订会议室？",
+    "answer_html": "<p>在会员中心选择「空间预订」，按日期与人数筛选会议室并提交。</p><ul><li>单次最长 4 小时</li><li>提前 7 天开放预订</li></ul>",
+    "status": "published"
+  },
+  {
+    "id": "f195a16f-774d-5985-846a-156c761e50f7",
+    "category_code": "facilities",
+    "question": "访客停车怎么安排？",
+    "answer_html": "<p>访客车辆请提前 1 个工作日在会员中心登记车牌，前台核验后放行。</p>",
+    "status": "published"
+  },
+  {
+    "id": "d86ce5f4-d16d-5192-be04-cc6f3c43d31f",
+    "category_code": "facilities",
+    "question": "打印与复印服务在哪里？",
+    "answer_html": "<p>打印区位于 3 层东侧，支持自助扫码打印，费用按页计入会员账单。</p>",
+    "status": "published"
+  },
+  {
+    "id": "39af59e3-02c2-563d-b1b6-1dd68d3fa619",
+    "category_code": "facilities",
+    "question": "工位可以临时调整吗？",
+    "answer_html": "<p>可以。联系管家确认空余工位后即可调整，调整记录会同步到您的会员档案。</p>",
+    "status": "published"
+  },
+  {
+    "id": "4ca473c3-d0fc-586d-adc5-68a868c0d179",
+    "category_code": "facilities",
+    "question": "快递代收服务怎么使用？",
+    "answer_html": "<p>前台提供快递代收，收件人请填写「会员企业名称 + 您的姓名」，到件后会短信通知。</p>",
+    "status": "published"
+  },
+  {
+    "id": "32040f6e-2066-572a-8f32-222bb971903e",
+    "category_code": "events",
+    "question": "活动报名流程是怎样的？",
+    "answer_html": "<p>在活动页点击<strong>立即报名</strong>，填写参与人信息后提交即可。</p><ul><li>审核制活动会在 1 个工作日内确认</li><li>名额先到先得</li></ul>",
+    "status": "published"
+  },
+  {
+    "id": "fce761a0-ec96-573a-9855-762abc88ac31",
+    "category_code": "events",
+    "question": "报名成功后如何取消报名？",
+    "answer_html": "<p>活动开始前 24 小时可在「我的活动」中取消，名额将释放给候补会员。</p>",
+    "status": "published"
+  },
+  {
+    "id": "f3636c7e-0100-5d68-98fb-2d2a026b25d5",
+    "category_code": "events",
+    "question": "报名遇到问题怎么联系管家？",
+    "answer_html": "<p>报名过程中遇到问题，可直接联系管家 13800000000。</p><p>工作时间 09:00–18:00。</p>",
+    "status": "published"
+  },
+  {
+    "id": "b8a74126-dcd8-5a88-a73a-d9413ba3b7d4",
+    "category_code": "events",
+    "question": "活动可以带朋友一起参加吗？",
+    "answer_html": "<p>多数开放型活动允许携伴参加，请在提交时填写同行人数；闭门活动仅限会员本人。</p>",
+    "status": "published"
+  },
+  {
+    "id": "9c75bc67-b8d5-5c01-af5a-94b7461f5f64",
+    "category_code": "events",
+    "question": "活动签到需要什么凭证？",
+    "answer_html": "<p>签到出示会员中心的活动二维码即可，无需纸质凭证。</p>",
+    "status": "published"
+  },
+  {
+    "id": "e1ebd2d3-49d7-5455-b447-0fd29cc454c7",
+    "category_code": "events",
+    "question": "活动取消会提前通知吗？",
+    "answer_html": "<p>主办方取消活动时会通过站内通知与短信提前告知，名额费用原路退回。</p>",
+    "status": "published"
+  },
+  {
+    "id": "7275c42c-1248-51b7-a344-b556b53fe443",
+    "category_code": "resources",
+    "question": "如何发布资源对接需求？",
+    "answer_html": "<p>在「资源对接」中填写需求类型、行业与期望合作方式，提交后由管家审核发布。</p>",
+    "status": "published"
+  },
+  {
+    "id": "29be4902-2b0f-59fb-8288-101c9a7c0ba5",
+    "category_code": "resources",
+    "question": "资源对接的匹配规则是什么？",
+    "answer_html": "<p>系统按行业标签、区域与需求类型计算匹配度，匹配度高于 60 的需求会推荐给对应会员。</p>",
+    "status": "published"
+  },
+  {
+    "id": "1d7c1527-e1c4-5d25-97f1-a84fa7c09018",
+    "category_code": "resources",
+    "question": "对接成功后如何联系对方？",
+    "answer_html": "<p>双方确认意向后，由管家建立对接群，联系方式在群内互换。</p>",
+    "status": "published"
+  },
+  {
+    "id": "9e866e5d-6dc9-5896-89f0-df0e7b9a0e63",
+    "category_code": "resources",
+    "question": "可以同时发布多个需求吗？",
+    "answer_html": "<p>可以，单个会员同时最多保留 5 条在架需求，超出请先下架旧需求。</p>",
+    "status": "published"
+  },
+  {
+    "id": "2d8c7408-dde9-52a4-8b85-8e64b20d3b25",
+    "category_code": "resources",
+    "question": "资源对接服务收费吗？",
+    "answer_html": "<p>基础对接服务包含在会员权益内；定制化撮合服务按项目另行报价。</p>",
+    "status": "published"
+  },
+  {
+    "id": "581e7097-b0c9-5eff-ab0f-c4f496d4549a",
+    "category_code": "resources",
+    "question": "对接信息多久审核一次？",
+    "answer_html": "<p>工作日每天 10:00 与 16:00 各审核一次，节假日顺延。</p>",
+    "status": "published"
+  },
+  {
+    "id": "e50c7c09-0663-5913-a00d-a22b787a08fc",
+    "category_code": "account",
+    "question": "如何修改绑定手机号？",
+    "answer_html": "<p>在「账号与安全」中验证原手机号后即可更换；原号码不可用时请联系管家人工核验。</p>",
+    "status": "published"
+  },
+  {
+    "id": "8afca40f-59d8-504e-893d-680241e7a290",
+    "category_code": "account",
+    "question": "忘记密码怎么办？",
+    "answer_html": "<p>在登录页选择「忘记密码」，通过绑定手机号接收验证码后重置。</p>",
+    "status": "published"
+  },
+  {
+    "id": "cbe71a1b-6e50-5915-8a47-064a2f11a097",
+    "category_code": "account",
+    "question": "账号可以注销吗？",
+    "answer_html": "<p>可以。注销前需结清费用并确认无在途对接，提交后 7 天内完成注销。</p>",
+    "status": "published"
+  },
+  {
+    "id": "5700c4e0-97b9-5548-bff7-6ea4b5b67085",
+    "category_code": "account",
+    "question": "个人信息如何保护？",
+    "answer_html": "<p>平台仅收集提供服务所必需的信息，敏感字段加密存储，未经授权不向第三方提供。</p>",
+    "status": "published"
+  },
+  {
+    "id": "9fa87650-d476-55b0-8853-1b45eb4878aa",
+    "category_code": "account",
+    "question": "可以授权同事使用我的账号吗？",
+    "answer_html": "<p>不建议共享账号。企业会员可在成员管理中为同事开通子账号并分配权限。</p>",
+    "status": "published"
+  },
+  {
+    "id": "1c5a4803-32ad-5722-9c11-7691cfc2fb4a",
+    "category_code": "account",
+    "question": "登录异常如何排查？",
+    "answer_html": "<p>请先确认网络与验证码有效期；连续 5 次失败会临时锁定 30 分钟。</p>",
+    "status": "published"
+  }
+]

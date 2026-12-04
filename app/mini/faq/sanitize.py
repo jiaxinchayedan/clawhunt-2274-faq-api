@@ -1,9 +1,9 @@
 """HTML whitelist cleaning plus contact-detail scrubbing.
 
 Order matters: whitelist first (so injected markup cannot smuggle a match past
-the text nodes), then scan for contact details. A paragraph that contains a
-phone / e-mail / WeChat id is replaced as a whole with the hand-off notice;
-the raw value is never returned and never written to alert_logs.
+the text nodes), then scan for contact details. Only the matched fragment is
+replaced with the hand-off notice - the rest of the answer is preserved - and
+the raw value is never returned nor written to alert_logs.
 """
 
 from __future__ import annotations
@@ -24,7 +24,6 @@ CONTACT_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("wechat", re.compile(r"(?:wxid|wechat|wx)\s*[:：]?\s*[A-Za-z0-9_\-]{4,20}", re.IGNORECASE)),
 )
 
-PARAGRAPH_RE = re.compile(r"<p[^>]*>(.*?)</p>", re.DOTALL)
 TAG_RE = re.compile(r"<[^>]+>")
 EXTERNAL_HREF_RE = re.compile(r'\shref="(?!\/)[^"]*"', re.IGNORECASE)
 
@@ -36,26 +35,14 @@ def _drop_external_links(fragment: str) -> str:
 
 
 def scrub_contacts(fragment: str) -> tuple[str, list[str]]:
-    """Replace any paragraph containing contact details with the hand-off notice."""
+    """Replace each matched contact fragment with the hand-off notice."""
 
     hits: list[str] = []
-
-    def replace_paragraph(match: re.Match[str]) -> str:
-        text = TAG_RE.sub("", match.group(1))
-        matched = [name for name, pattern in CONTACT_PATTERNS if pattern.search(text)]
-        if not matched:
-            return match.group(0)
-        hits.extend(matched)
-        return f"<p>{NOTICE}</p>"
-
-    cleaned = PARAGRAPH_RE.sub(replace_paragraph, fragment)
-
-    plain = TAG_RE.sub("", cleaned)
-    leftover = [name for name, pattern in CONTACT_PATTERNS if pattern.search(plain)]
-    if leftover:
-        hits.extend(leftover)
-        cleaned = f"<p>{NOTICE}</p>"
-
+    cleaned = fragment
+    for name, pattern in CONTACT_PATTERNS:
+        cleaned, replaced = pattern.subn(NOTICE, cleaned)
+        if replaced:
+            hits.append(name)
     return cleaned, sorted(set(hits))
 
 

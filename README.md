@@ -157,7 +157,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8014
 
 1. `bleach` 白名单：`p, ul, ol, li, strong, em, a, br`；`a` 只保留站内相对链接，外链去掉 `href`。
 2. 清洗后再做联系方式正则扫描（11 位手机号、邮箱、`wx/wxid/wechat` 前缀）。
-3. 命中时把**所在段落整段**替换为「请通过转人工联系管家团队」，并写 `alert_logs`（`event_type=faq_contact_scrubbed`，只记命中类型）。
+3. 命中时把**匹配到的联系方式片段整体**替换为「请通过转人工联系管家团队」，其余文字保留；同时写 `alert_logs`（`event_type=faq_contact_scrubbed`，只记命中类型）。
 4. 兜底：替换后若仍能匹配到联系方式，整段答案替换为提示语，确保不泄露。
 
 ## 验证记录（2026-12-04，本机 PostgreSQL 16.14）

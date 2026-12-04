@@ -1,86 +1,86 @@
 # EXPLAIN output for GET /api/mini/faq/search?q=鎶ュ悕
 # demo database: LC_CTYPE='Chinese (Simplified)_China.936' (pg_trgm needs a CJK-aware ctype for Han trigrams)
-# commands: DATABASE_URL=... python scripts/explain_search.py [--bulk N] [--trgm-only]
+# commands: DATABASE_URL=... python -X utf8 scripts/explain_search.py [--bulk N] [--trgm-only]
 
-## Plan A: full endpoint query, 30 fixture rows (planner prefers sequential scan at this scale)
-Limit  (cost=47.07..47.08 rows=1 width=191) (actual time=0.361..0.362 rows=3 loops=1)
+## Plan A: full endpoint query, 30 fixture rows
+Limit  (cost=47.07..47.08 rows=1 width=191) (actual time=0.371..0.373 rows=3 loops=1)
   Buffers: shared hit=14
-  ->  Sort  (cost=47.07..47.08 rows=1 width=191) (actual time=0.360..0.361 rows=3 loops=1)
-        Sort Key: (((f.question)::text ~~* '%报名%'::text)) DESC, (similarity((f.question)::text, '报名'::text)) DESC, (COALESCE((sum(faq_view_daily.view_count)), '0'::bigint)) DESC, f.created_at DESC
+  ->  Sort  (cost=47.07..47.08 rows=1 width=191) (actual time=0.371..0.372 rows=3 loops=1)
+        Sort Key: (((f.question)::text ~~* '%鎶ュ悕%'::text)) DESC, (similarity((f.question)::text, '鎶ュ悕'::text)) DESC, (COALESCE((sum(faq_view_daily.view_count)), '0'::bigint)) DESC, f.created_at DESC
         Sort Method: quicksort  Memory: 26kB
         Buffers: shared hit=14
-        ->  Hash Right Join  (cost=42.70..47.06 rows=1 width=191) (actual time=0.319..0.330 rows=3 loops=1)
+        ->  Hash Right Join  (cost=42.70..47.06 rows=1 width=191) (actual time=0.325..0.335 rows=3 loops=1)
               Hash Cond: (faq_view_daily.faq_id = f.id)
               Buffers: shared hit=3
-              ->  HashAggregate  (cost=40.09..42.01 rows=192 width=24) (actual time=0.033..0.034 rows=12 loops=1)
+              ->  HashAggregate  (cost=40.09..42.01 rows=192 width=24) (actual time=0.035..0.037 rows=12 loops=1)
                     Group Key: faq_view_daily.faq_id
                     Batches: 1  Memory Usage: 40kB
                     Buffers: shared hit=1
-                    ->  Seq Scan on faq_view_daily  (cost=0.00..37.48 rows=523 width=20) (actual time=0.011..0.019 rows=60 loops=1)
+                    ->  Seq Scan on faq_view_daily  (cost=0.00..37.48 rows=523 width=20) (actual time=0.013..0.020 rows=60 loops=1)
                           Filter: (view_date >= (CURRENT_DATE - '29 days'::interval))
                           Buffers: shared hit=1
-              ->  Hash  (cost=2.60..2.60 rows=1 width=178) (actual time=0.214..0.214 rows=3 loops=1)
+              ->  Hash  (cost=2.60..2.60 rows=1 width=178) (actual time=0.217..0.218 rows=3 loops=1)
                     Buckets: 1024  Batches: 1  Memory Usage: 9kB
                     Buffers: shared hit=2
-                    ->  Seq Scan on faq_items f  (cost=0.00..2.60 rows=1 width=178) (actual time=0.109..0.210 rows=3 loops=1)
-                          Filter: ((deleted_at IS NULL) AND ((status)::text = 'published'::text) AND (((question)::text ~~* '%报名%'::text) OR (answer_html ~~* '%报名%'::text) OR ((question)::text % '报名'::text)))
+                    ->  Seq Scan on faq_items f  (cost=0.00..2.60 rows=1 width=178) (actual time=0.112..0.214 rows=3 loops=1)
+                          Filter: ((deleted_at IS NULL) AND ((status)::text = 'published'::text) AND (((question)::text ~~* '%鎶ュ悕%'::text) OR (answer_html ~~* '%鎶ュ悕%'::text) OR ((question)::text % '鎶ュ悕'::text)))
                           Rows Removed by Filter: 27
                           Buffers: shared hit=2
 Planning:
   Buffers: shared hit=175
-Planning Time: 4.432 ms
-Execution Time: 0.477 ms
+Planning Time: 5.793 ms
+Execution Time: 0.492 ms
 
-## Plan B: full endpoint query, 100,030 rows (OR with ILIKE is not index-backed in this PG build, so seq scan remains)
+## Plan B: full endpoint query, 100,030 rows
 bulk seeded 100000 synthetic rows
-Limit  (cost=5006.24..5007.41 rows=10 width=164) (actual time=371.935..378.196 rows=10 loops=1)
+Limit  (cost=5006.24..5007.41 rows=10 width=164) (actual time=328.360..334.747 rows=10 loops=1)
   Buffers: shared hit=3197
-  ->  Gather Merge  (cost=5006.24..5009.04 rows=24 width=164) (actual time=371.934..378.192 rows=10 loops=1)
+  ->  Gather Merge  (cost=5006.24..5009.04 rows=24 width=164) (actual time=328.358..334.744 rows=10 loops=1)
         Workers Planned: 2
         Workers Launched: 2
         Buffers: shared hit=3197
-        ->  Sort  (cost=4006.22..4006.25 rows=12 width=164) (actual time=349.632..349.636 rows=10 loops=3)
-              Sort Key: (((f.question)::text ~~* '%报名%'::text)) DESC, (similarity((f.question)::text, '报名'::text)) DESC, (COALESCE(v.views_30d, '0'::bigint)) DESC, f.created_at DESC
+        ->  Sort  (cost=4006.22..4006.25 rows=12 width=164) (actual time=304.625..304.628 rows=10 loops=3)
+              Sort Key: (((f.question)::text ~~* '%鎶ュ悕%'::text)) DESC, (similarity((f.question)::text, '鎶ュ悕'::text)) DESC, (COALESCE(v.views_30d, '0'::bigint)) DESC, f.created_at DESC
               Sort Method: top-N heapsort  Memory: 28kB
               Buffers: shared hit=3197
               Worker 0:  Sort Method: top-N heapsort  Memory: 27kB
               Worker 1:  Sort Method: top-N heapsort  Memory: 27kB
-              ->  Hash Left Join  (cost=46.33..4006.00 rows=12 width=164) (actual time=2.708..349.430 rows=68 loops=3)
+              ->  Hash Left Join  (cost=46.33..4006.00 rows=12 width=164) (actual time=2.972..304.475 rows=68 loops=3)
                     Hash Cond: (f.id = v.faq_id)
                     Buffers: shared hit=3135
-                    ->  Parallel Seq Scan on faq_items f  (cost=0.00..3959.58 rows=12 width=151) (actual time=2.211..348.283 rows=68 loops=3)
-                          Filter: ((deleted_at IS NULL) AND ((status)::text = 'published'::text) AND (((question)::text ~~* '%报名%'::text) OR (answer_html ~~* '%报名%'::text) OR ((question)::text % '报名'::text)))
+                    ->  Parallel Seq Scan on faq_items f  (cost=0.00..3959.58 rows=12 width=151) (actual time=2.486..303.468 rows=68 loops=3)
+                          Filter: ((deleted_at IS NULL) AND ((status)::text = 'published'::text) AND (((question)::text ~~* '%鎶ュ悕%'::text) OR (answer_html ~~* '%鎶ュ悕%'::text) OR ((question)::text % '鎶ュ悕'::text)))
                           Rows Removed by Filter: 33276
                           Buffers: shared hit=3126
-                    ->  Hash  (cost=43.93..43.93 rows=192 width=24) (actual time=0.461..0.462 rows=12 loops=3)
+                    ->  Hash  (cost=43.93..43.93 rows=192 width=24) (actual time=0.450..0.451 rows=12 loops=3)
                           Buckets: 1024  Batches: 1  Memory Usage: 9kB
                           Buffers: shared hit=3
-                          ->  Subquery Scan on v  (cost=40.09..43.93 rows=192 width=24) (actual time=0.451..0.456 rows=12 loops=3)
+                          ->  Subquery Scan on v  (cost=40.09..43.93 rows=192 width=24) (actual time=0.433..0.444 rows=12 loops=3)
                                 Buffers: shared hit=3
-                                ->  HashAggregate  (cost=40.09..42.01 rows=192 width=24) (actual time=0.450..0.453 rows=12 loops=3)
+                                ->  HashAggregate  (cost=40.09..42.01 rows=192 width=24) (actual time=0.432..0.435 rows=12 loops=3)
                                       Group Key: faq_view_daily.faq_id
                                       Batches: 1  Memory Usage: 40kB
                                       Buffers: shared hit=3
                                       Worker 0:  Batches: 1  Memory Usage: 40kB
                                       Worker 1:  Batches: 1  Memory Usage: 40kB
-                                      ->  Seq Scan on faq_view_daily  (cost=0.00..37.48 rows=523 width=20) (actual time=0.419..0.430 rows=60 loops=3)
+                                      ->  Seq Scan on faq_view_daily  (cost=0.00..37.48 rows=523 width=20) (actual time=0.400..0.409 rows=60 loops=3)
                                             Filter: (view_date >= (CURRENT_DATE - '29 days'::interval))
                                             Buffers: shared hit=3
 Planning:
   Buffers: shared hit=170
-Planning Time: 5.741 ms
-Execution Time: 378.549 ms
+Planning Time: 5.098 ms
+Execution Time: 334.982 ms
 
-## Plan C: indexable trigram branch alone, 100,030 rows (GIN index used)
-Bitmap Heap Scan on faq_items  (cost=999.32..1037.74 rows=10 width=16) (actual time=1.555..2.402 rows=1 loops=1)
-  Recheck Cond: ((question)::text % '报名'::text)
+## Plan C: indexable trigram branch alone, 100,030 rows
+Bitmap Heap Scan on faq_items  (cost=999.32..1037.74 rows=10 width=16) (actual time=1.431..2.299 rows=1 loops=1)
+  Recheck Cond: ((question)::text % '鎶ュ悕'::text)
   Rows Removed by Index Recheck: 201
   Heap Blocks: exact=201
   Buffers: shared hit=433
-  ->  Bitmap Index Scan on ix_faq_items_question_trgm  (cost=0.00..999.31 rows=10 width=0) (actual time=1.527..1.527 rows=202 loops=1)
-        Index Cond: ((question)::text % '报名'::text)
+  ->  Bitmap Index Scan on ix_faq_items_question_trgm  (cost=0.00..999.31 rows=10 width=0) (actual time=1.402..1.402 rows=202 loops=1)
+        Index Cond: ((question)::text % '鎶ュ悕'::text)
         Buffers: shared hit=232
 Planning:
   Buffers: shared hit=22
-Planning Time: 1.360 ms
-Execution Time: 2.661 ms
+Planning Time: 1.334 ms
+Execution Time: 2.467 ms

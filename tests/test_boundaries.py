@@ -94,3 +94,30 @@ def test_formatted_phone_variants_replaced():
         assert NOTICE in cleaned
         assert "欢迎咨询" in cleaned
         assert hits == ["phone"]
+
+
+def test_list_and_search_exits_do_not_leak_contacts(client):
+    listing = client.get("/api/mini/faq", params={"category": "events", "limit": 20}).json()
+    summaries = [item["summary"] for item in listing["items"]]
+    assert all(PHONE not in summary for summary in summaries)
+    assert any(NOTICE in summary for summary in summaries)
+
+    search = client.get("/api/mini/faq/search", params={"q": "报名"}).json()
+    snippets = [item["snippet"] for item in search["items"]]
+    assert all(PHONE not in snippet for snippet in snippets)
+    assert any(NOTICE in snippet for snippet in snippets)
+
+
+def test_chinese_wechat_labels_scrubbed():
+    for text_value in ("微信号：abc12345", "微信：abc12345", "微信号 abc12345"):
+        cleaned, hits = sanitize_answer_html(f"<p>{text_value} 谢谢</p>")
+        assert "abc12345" not in cleaned
+        assert NOTICE in cleaned
+        assert hits == ["wechat"]
+
+
+def test_residual_long_digit_run_is_masked():
+    cleaned, hits = sanitize_answer_html("<p>单号 12345678901234567890 请查收</p>")
+    assert "12345678901234567890" not in cleaned
+    assert NOTICE in cleaned
+    assert "residual_digits" in hits

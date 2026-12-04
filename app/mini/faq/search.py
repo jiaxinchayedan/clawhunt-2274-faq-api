@@ -11,11 +11,13 @@ be fast, but the GIN index keeps the plan stable when the knowledge base grows.
 from __future__ import annotations
 
 import re
+from datetime import timedelta
 
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from app.mini.faq.sanitize import plain_text
+from app import clock
+from app.mini.faq.sanitize import safe_plain_text
 
 SIMILARITY_THRESHOLD = 0.15
 SNIPPET_WIDTH = 80
@@ -26,7 +28,7 @@ def highlight_snippet(raw_text: str, query: str, width: int = SNIPPET_WIDTH) -> 
 
     import html as html_lib
 
-    text_value = plain_text(raw_text)
+    text_value = safe_plain_text(raw_text)
     escaped = html_lib.escape(text_value, quote=False)
     escaped_query = html_lib.escape(query, quote=False)
 
@@ -69,7 +71,7 @@ def search(db: Session, query: str, limit: int = 10) -> list[dict]:
           LEFT JOIN (
                 SELECT faq_id, SUM(view_count) AS views_30d
                   FROM faq_view_daily
-                 WHERE view_date >= (CURRENT_DATE - INTERVAL '29 days')
+                 WHERE view_date >= :window_start
                  GROUP BY faq_id
                ) v ON v.faq_id = f.id
          WHERE f.status = 'published'
@@ -89,12 +91,13 @@ def search(db: Session, query: str, limit: int = 10) -> list[dict]:
             "q": query,
             "like": f"%{query}%",
             "limit": limit,
+            "window_start": clock.local_date() - timedelta(days=29),
         },
     ).mappings()
 
     results: list[dict] = []
     for row in rows:
-        answer_text = plain_text(row["answer_html"])
+        answer_text = safe_plain_text(row["answer_html"])
         # Prefer the answer for the snippet; fall back to the question when the
         # hit exists only in the title, so every row carries a highlighted match.
         source = row["answer_html"] if query.lower() in answer_text.lower() else row["question"]

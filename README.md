@@ -143,11 +143,13 @@ uvicorn app.main:app --host 127.0.0.1 --port 8014
 | 表 | 用途 |
 |---|---|
 | `faq_items` | FAQ 条目：`category_code`、`question`、`answer_html`、`status` |
-| `faq_view_daily` | 浏览按日聚合：`(faq_id, view_date)` 主键，`view_count` |
+| `faq_view_daily` | 浏览按日聚合（非业务表，仅统计用）：`(faq_id, view_date)` 主键，`view_count` |
 | `faq_feedback` | 有用/无用反馈：`(faq_id, member_id)` 唯一 |
 | `alert_logs` | 运维告警（非业务表）：只记录事件类型与命中类型，不记录号码原文 |
 
 **知识库对接点**：本单只读，知识库写入与审核由工作台侧负责。接入时将 `fixtures/faq_30.json` 的写入替换为读取知识库表（建议视图 `faq_published_v`，字段 `id, org_id, site_id, category_code, question, answer_html, status, created_at, updated_at, deleted_at`），保持 `status='published' AND deleted_at IS NULL` 口径即可，接口层无需改动。
+
+**多租户说明**：本单按单租户部署，`org_id`/`site_id` 只作统一字段留存，查询未按租户过滤；若改为多租户，需要在接入层或查询条件中补 `org_id = :org`，接口契约不变。
 
 **会员身份对接点**：`X-Member-Id` 由会员登录模块签发；未登录场景使用 `X-Device-Id`。反馈接口要求登录会员。
 
@@ -158,13 +160,14 @@ uvicorn app.main:app --host 127.0.0.1 --port 8014
 1. `bleach` 白名单：`p, ul, ol, li, strong, em, a, br`；`a` 只保留站内相对链接，外链去掉 `href`。
 2. 清洗后再做联系方式正则扫描：手机号覆盖 11 位、`+86` 前缀与空格/横线分隔（`(?<!\d)(?:\+?86[\s\-]?)?1[3-9]\d(?:[\s\-]?\d{4}){2}(?!\d)`），以及邮箱、`wx/wxid/wechat` 前缀。
 3. 命中时把**匹配到的联系方式片段整体**替换为「请通过转人工联系管家团队」，其余文字保留；同时写 `alert_logs`（`event_type=faq_contact_scrubbed`，只记命中类型）。
-4. 兜底：替换后若仍能匹配到联系方式，整段答案替换为提示语，确保不泄露。
+4. 兜底：替换后再扫描一次；若仍残留联系方式或 11 位以上连续数字，则遮蔽残留片段/整段，确保不泄露。
+5. 列表 `summary` 与搜索 `snippet` 与详情共用同一清洗链路（`safe_plain_text`），不存在「详情干净、列表泄漏」的旁路。
 
 ## 验证记录（2026-12-04，本机 PostgreSQL 16.14）
 
 | 命令 | 结果 |
 |---|---|
-| `alembic upgrade head && python scripts/load_fixtures.py && pytest -q tests/` | `19 passed`，退出码 0 |
+| `alembic upgrade head && python scripts/load_fixtures.py && pytest -q tests/` | `22 passed`，退出码 0 |
 | `pytest -q tests/test_search.py -s` | `2 passed`；`q=报名 count=3 first_has_keyword=True suggest_handoff=False` |
 | `pytest -q tests/test_view_count.py -s` | `1 passed`；`views_after_3_opens=1 views_after_window=2` |
 | `pytest -q tests/test_contact_scrub.py -s` | `1 passed`；`phone_leaked=False alert_rows=1` |

@@ -164,7 +164,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8014
 
 | 命令 | 结果 |
 |---|---|
-| `alembic upgrade head && python scripts/load_fixtures.py && pytest -q tests/` | `13 passed`，退出码 0 |
+| `alembic upgrade head && python scripts/load_fixtures.py && pytest -q tests/` | `18 passed`，退出码 0 |
 | `pytest -q tests/test_search.py -s` | `2 passed`；`q=报名 count=3 first_has_keyword=True suggest_handoff=False` |
 | `pytest -q tests/test_view_count.py -s` | `1 passed`；`views_after_3_opens=1 views_after_window=2` |
 | `pytest -q tests/test_contact_scrub.py -s` | `1 passed`；`phone_leaked=False alert_rows=1` |
